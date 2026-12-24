@@ -1,4 +1,5 @@
 import { anonymizeText, deanonymizeObject, anonymizeStructuredData } from "../lib/anonymizer";
+import { normalizeGrammarResult, normalizeStructuredData } from "../lib/normalizeAi";
 
 export async function analyzeGrammarAndMissingInfo(structuredData: any) {
   const { maskedData, mappings } = anonymizeStructuredData(structuredData);
@@ -17,7 +18,7 @@ export async function analyzeGrammarAndMissingInfo(structuredData: any) {
   }
 
   const jsonResult = await response.json();
-  return deanonymizeObject(jsonResult, mappings);
+  return normalizeGrammarResult(deanonymizeObject(jsonResult, mappings));
 }
 
 export async function analyzeResume(rawText: string) {
@@ -37,6 +38,7 @@ export async function analyzeResume(rawText: string) {
   }
 
   const jsonResult = await response.json();
-  return deanonymizeObject(jsonResult, mappings);
+  const resultado = deanonymizeObject(jsonResult, mappings);
+  return { ...resultado, structuredData: normalizeStructuredData(resultado?.structuredData) };
 }
 
