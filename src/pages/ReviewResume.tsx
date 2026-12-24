@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { analyzeGrammarAndMissingInfo } from "../services/geminiService";
 import { AutoScaledPreview } from "../components/AutoScaledPreview";
+import { normalizeGrammarResult, normalizeStructuredData } from "../lib/normalizeAi";
 import { cn } from "../lib/utils";
 import { resumeSchema } from "../lib/resumeSchema";
 import { calculateAtsScore, normalizeContactInfo } from "../lib/atsScore";
@@ -181,7 +182,7 @@ export default function ReviewResume() {
         const { doc, getDoc } = await import("firebase/firestore");
         const docSnap = await getDoc(doc(db, "resumes", resumeId));
         if (docSnap.exists()) {
-          const dbData = docSnap.data();
+          const dbData = normalizeStructuredData(docSnap.data());
           console.log("FETCHED FRESH RESUME DATA FROM FIRESTORE:", dbData);
 
           // Extract structural data directly from dbData by filtering out metadata fields.
@@ -340,7 +341,7 @@ export default function ReviewResume() {
 
           res = {
             grammarErrors: existingAnalysisDoc.grammarErrors || [],
-            missingInfo: existingAnalysisDoc.missingInfo || [],
+            missingInfo: normalizeGrammarResult(existingAnalysisDoc).missingInfo,
             actionableCorrections: existingAnalysisDoc.actionableCorrections || [],
             atsAnalysis: {
               score: existingAnalysisDoc.score || 0,

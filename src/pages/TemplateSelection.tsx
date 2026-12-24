@@ -235,13 +235,6 @@ function TemplateSelectionContent() {
         console.warn("Schema validation failed during processing:", err);
       }
 
-      // Check and auto-format bio for Aldemir Sales
-      const fullNameLower = (sanitizedData.personalInfo?.fullName || "").toLowerCase();
-      const isAldemir = fullNameLower.includes("aldemir") || fullNameLower.includes("sales") || fullNameLower.includes("moreira") || auth.currentUser.email === ((import.meta as any).env.VITE_ADMIN_EMAIL || "");
-      if (isAldemir && (!sanitizedData.summary || sanitizedData.summary.trim().length < 50 || sanitizedData.summary.includes("Profissional com quase 2 anos de experiência") || sanitizedData.summary.includes("Arthur Santiago"))) {
-        sanitizedData.summary = "Estudante de Análise e Desenvolvimento de Sistemas (UniCesumar, 2º período) com sólido interesse em engenharia de software, automação e suporte de TI. Atuo como Jovem Aprendiz na Águas do Rio (Aegea), com foco no apoio técnico à integridade e conferência de dados, além da validação de relatórios analíticos via Microsoft 365. Desenvolvo soluções práticas com controle de versão via Git/GitHub, lógica de programação e fluxos de automação com n8n, possuindo também conhecimentos fundamentais em nuvem (AWS). Perfil ágil, analítico e focado em aprendizado contínuo para resolução de problemas.";
-      }
-
       const cleaned = JSON.parse(JSON.stringify(sanitizedData || {}));
       if (cleaned && Array.isArray(cleaned.skills))
         cleaned.skills = cleaned.skills.filter((s: string) => s.trim() !== '');

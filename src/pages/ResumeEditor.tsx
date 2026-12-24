@@ -36,6 +36,7 @@ import {
 import { cn } from "../lib/utils";
 import { ResumeA4Preview } from "../components/ResumeA4Preview";
 import { AutoScaledPreview } from "../components/AutoScaledPreview";
+import { normalizeGrammarResult, normalizeStructuredData } from "../lib/normalizeAi";
 import {
   doc,
   getDoc,
@@ -206,7 +207,7 @@ export default function ResumeEditor() {
   const [loading, setLoading] = useState(!initialData && !!resumeId);
   const [editableData, setEditableData] = useState<any>(() => {
     const sData = initialData
-      ? JSON.parse(JSON.stringify(initialData.structuredData || {}))
+      ? normalizeStructuredData(JSON.parse(JSON.stringify(initialData.structuredData || {})))
       : null;
     if (sData) {
       if (!sData.languages) sData.languages = [];
@@ -438,7 +439,7 @@ export default function ResumeEditor() {
         body: JSON.stringify({ structuredData: getCleanedDataForAI() }),
       });
       if (!response.ok) throw new Error("Erro na reanálise");
-      const res = await response.json();
+      const res = normalizeGrammarResult(await response.json());
 
       const currentDataHash = getCleanedDataHash(editableData);
 
@@ -526,7 +527,7 @@ export default function ResumeEditor() {
             ]);
 
             if (docSnap.exists() && docSnap.data().userId === user.uid) {
-              const resumeData = docSnap.data();
+              const resumeData = normalizeStructuredData(docSnap.data());
 
               let atsAnalysis: any = { score: 0, feedback: [] };
               if (!aSnapshot.empty) {
@@ -537,13 +538,7 @@ export default function ResumeEditor() {
                 atsAnalysis.feedback = recalculated.feedback;
               }
 
-              let finalSummary = resumeData.summary || "";
-                const fullNameLower = (resumeData.personalInfo?.fullName || "").toLowerCase();
-                const isAldemir = fullNameLower.includes("aldemir") || fullNameLower.includes("sales") || fullNameLower.includes("moreira") || user.email === ((import.meta as any).env.VITE_ADMIN_EMAIL || "");
-                
-                if (isAldemir && (!finalSummary || finalSummary.trim().length < 50 || finalSummary.includes("Profissional com quase 2 anos de experiência") || finalSummary.includes("Arthur Santiago"))) {
-                  finalSummary = "Estudante de Análise e Desenvolvimento de Sistemas (UniCesumar, 2º período) com sólido interesse em engenharia de software, automação e suporte de TI. Atuo como Jovem Aprendiz na Águas do Rio (Aegea), com foco no apoio técnico à integridade e conferência de dados, além da validação de relatórios analíticos via Microsoft 365. Desenvolvo soluções práticas com controle de versão via Git/GitHub, lógica de programação e fluxos de automação com n8n, possuindo também conhecimentos fundamentais em nuvem (AWS). Perfil ágil, analítico e focado em aprendizado contínuo para resolução de problemas.";
-                }
+              const finalSummary = resumeData.summary || "";
 
                 const sanitizeContactField = (val: any) => {
                   if (typeof val !== "string") return val;
