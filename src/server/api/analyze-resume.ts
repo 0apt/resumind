@@ -67,7 +67,8 @@ Analise com extrema precisão o texto fornecido e retorne estritamente um JSON v
       "phone": string,
       "location": string,
       "linkedin": string,
-      "portfolio": string
+      "github": string,
+      "website": string
     },
     "summary": string,
     "experience": [
@@ -79,6 +80,14 @@ Analise com extrema precisão o texto fornecido e retorne estritamente um JSON v
         "current": boolean,
         "description": string,
         "achievements": string[]
+      }
+    ],
+    "projects": [
+      {
+        "name": string,
+        "description": string,
+        "technologies": string,
+        "link": string
       }
     ],
     "education": [
