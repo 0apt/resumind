@@ -5,6 +5,14 @@ interface StandardATSPreviewProps {
   data: any;
 }
 
+// Le so o texto de um elemento React (usado no exemplo da pagina inicial)
+const textOfElement = (node: any): string => {
+  if (node === null || node === undefined || typeof node === "boolean") return "";
+  if (Array.isArray(node)) return node.map(textOfElement).join("");
+  if (React.isValidElement(node)) return textOfElement((node.props as any).children);
+  return String(node);
+};
+
 export const StandardATSPreview = ({ data }: StandardATSPreviewProps) => {
   if (!data) return null;
 
@@ -20,6 +28,7 @@ export const StandardATSPreview = ({ data }: StandardATSPreviewProps) => {
     if (typeof item === "string") return item.trim();
     if (typeof item === "number" || typeof item === "boolean") return String(item);
     if (depth > 6) return "";
+    if (React.isValidElement(item)) return textOfElement(item);
     if (typeof item === "object") {
       if (seen.has(item)) return "";
       seen.add(item);
