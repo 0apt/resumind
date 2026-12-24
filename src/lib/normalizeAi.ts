@@ -101,12 +101,22 @@ export function normalizeGrammarResult(res: any): any {
     }))
     .filter((m: any) => m.message);
 
+  // Entram na lista de avisos, que e o que o editor e a revisao mostram
+  const portugues = errosTexto.map((message: string) => ({
+    label: "Português",
+    category: "Atenções",
+    type: "warning",
+    severity: "medium",
+    message: `Português: ${message}`,
+    source: "ai",
+  }));
+
   return {
     ...r,
     grammarErrors: errosTexto,
     missingInfo: lista(r.missingInfo)
       .map((i: any) => (typeof i === "string" ? i : texto(i?.recommendation || i?.message)))
       .filter(Boolean),
-    atsAnalysis: { ...(r.atsAnalysis || {}), feedback: [...feedback, ...melhorias] },
+    atsAnalysis: { ...(r.atsAnalysis || {}), feedback: [...feedback, ...portugues, ...melhorias] },
   };
 }
