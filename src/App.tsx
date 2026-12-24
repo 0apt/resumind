@@ -125,7 +125,7 @@ function AppLayout({ user }: { user: User | null }) {
                   LinkedIn
                 </a>
                 <span className="dark:text-neutral-700 text-slate-300">•</span>
-                <a href="https://github.com/aldemirsalesdev" target="_blank" rel="noopener noreferrer" className="dark:text-neutral-300 text-slate-600 hover:text-[#f95b16] dark:hover:text-[#f95b16] transition-colors font-semibold">
+                <a href="https://github.com/0apt" target="_blank" rel="noopener noreferrer" className="dark:text-neutral-300 text-slate-600 hover:text-[#f95b16] dark:hover:text-[#f95b16] transition-colors font-semibold">
                   GitHub
                 </a>
                 <span className="dark:text-neutral-700 text-slate-300">•</span>
