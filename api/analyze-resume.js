@@ -2260,7 +2260,8 @@ Analise com extrema precis\xE3o o texto fornecido e retorne estritamente um JSON
       "phone": string,
       "location": string,
       "linkedin": string,
-      "portfolio": string
+      "github": string,
+      "website": string
     },
     "summary": string,
     "experience": [
@@ -2272,6 +2273,14 @@ Analise com extrema precis\xE3o o texto fornecido e retorne estritamente um JSON
         "current": boolean,
         "description": string,
         "achievements": string[]
+      }
+    ],
+    "projects": [
+      {
+        "name": string,
+        "description": string,
+        "technologies": string,
+        "link": string
       }
     ],
     "education": [
